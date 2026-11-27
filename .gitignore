@@ -1,0 +1,14 @@
+# generated / downloaded data (shipped in the release zips instead)
+app/tiles/
+app/data/
+app/thumbs/
+# built apps (shipped in the release zips)
+*.app/
+Map Apps/
+# one-off files
+riven-tides_z5.png
+stitch_map.py
+# system
+.DS_Store
+__pycache__/
+*.pyc
