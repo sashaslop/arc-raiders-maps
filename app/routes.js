@@ -18,6 +18,8 @@ window.initRoutes = function ({ map, D, listEl }) {
   map.createPane('routes').style.zIndex = 450;          // above the marker canvas, below popups
   const svg = L.svg({ pane: 'routes' });
   const layers = {};                                     // route id -> layerGroup
+  const ALLOFF = 'arc-routes-off-' + D.id;
+  let allOff = !!Store.get(ALLOFF);                       // set by the sidebar's Hide all
 
   // ---------- helpers
   const dist = pts => {
@@ -55,18 +57,19 @@ window.initRoutes = function ({ map, D, listEl }) {
         html: `<div class="rt-name" style="border-color:${r.color}">${esc(r.name)}</div>`, iconSize: [0, 0] }) }).addTo(g);
     }
     layers[r.id] = g;
-    if (!r.hidden) g.addTo(map);
+    if (!r.hidden && !allOff) g.addTo(map);
   }
 
   // ---------- sidebar section
   const sec = document.createElement('div');
   sec.className = 'sec rt-sec';
   sec.innerHTML = `
-    <div class="sec-h rt-h"><span class="chev">▼</span><span class="t">My routes</span>
-      <button class="mini rt-new" title="Draw a new route (R)">+ New route</button></div>
+    <div class="sec-h rt-h"><span class="chev"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">My routes</span>
+      <button class="mini rt-eyeall" title="Show or hide all your routes on this map"></button>
+      <button class="mini rt-new" title="Draw a new route (R)">+ New</button></div>
     <div class="rt-body">
       <div class="rt-list"></div>
-      <div class="rt-empty">No routes yet. Click <b>+ New route</b>, then click on the map to add points.</div>
+      <div class="rt-empty">No routes yet. Tap <b>+ New</b>, then click on the map to add points.</div>
       <div class="rt-io"><button class="rt-export">Export routes</button><button class="rt-import">Import routes</button>
         <input type="file" accept=".json,application/json" hidden></div>
       <div class="rt-io"><button class="rt-backups">↺ Backups &amp; recently deleted</button></div>
@@ -83,10 +86,12 @@ window.initRoutes = function ({ map, D, listEl }) {
 
   function renderList() {
     listBox.innerHTML = '';
+    const ea = sec.querySelector('.rt-eyeall');
+    if (ea) { ea.textContent = allOff ? 'Show' : 'Hide'; ea.classList.toggle('on', allOff); ea.hidden = !routes.length; }
     empty.style.display = routes.length ? 'none' : '';
     for (const r of routes) {
       const row = document.createElement('div');
-      row.className = 'rt-row' + (r.hidden ? ' off' : '');
+      row.className = 'rt-row' + (r.hidden || allOff ? ' off' : '');
       row.innerHTML = `
         <button class="rt-dot" title="Change color" style="background:${r.color}"></button>
         <div class="rt-info"><div class="rt-n" title="Double-click to rename">${esc(r.name)}</div><div class="rt-d">${fmt(r.pts)}</div></div>
@@ -101,7 +106,7 @@ window.initRoutes = function ({ map, D, listEl }) {
       row.querySelector('.rt-n').ondblclick = () => rename(r, row);
       row.querySelectorAll('.rt-b').forEach(b => b.onclick = () => {
         const a = b.dataset.a;
-        if (a === 'eye') { r.hidden = !r.hidden; save(); drawRoute(r); renderList(); }
+        if (a === 'eye') { if (allOff) { setAllOff(false); r.hidden = false; } else r.hidden = !r.hidden; save(); drawRoute(r); renderList(); }
         if (a === 'zoom' && r.pts.length) { if (r.hidden) { r.hidden = false; save(); drawRoute(r); renderList(); }
           map.flyToBounds(L.latLngBounds(r.pts).pad(0.3), { duration: 0.6, maxZoom: map.getZoom() + 2 }); }
         if (a === 'edit') startEdit(r);
@@ -189,6 +194,7 @@ window.initRoutes = function ({ map, D, listEl }) {
 
   function startEdit(r) {
     if (ed) finish(false);
+    if (allOff) setAllOff(false);
     if (r && r.hidden) { r.hidden = false; save(); }
     ed = { route: r, pts: r ? r.pts.map(p => [...p]) : [], color: r ? r.color : COLORS[routes.length % COLORS.length],
            history: [], group: L.layerGroup().addTo(map) };
@@ -424,7 +430,12 @@ window.initRoutes = function ({ map, D, listEl }) {
   addEventListener('pagehide', () => addRestorePoint('Closed ' + D.name));
   document.addEventListener('visibilitychange', () => { if (document.hidden) addRestorePoint('Closed ' + D.name); });
 
+  function setAllOff(v) { allOff = v; Store.set(ALLOFF, v ? 1 : 0); routes.forEach(drawRoute); renderList(); }
+  const eyeAll = sec.querySelector('.rt-eyeall');
+  eyeAll.onclick = () => setAllOff(!allOff);
+
   routes.forEach(drawRoute);
   renderList();
   remind();
+  return { add: list => mergeInto(D.id, list), toast };
 };

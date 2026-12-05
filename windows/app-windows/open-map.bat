@@ -1,7 +1,8 @@
 @echo off
 rem ---------------------------------------------------------------------------
-rem  Opens one ARC Raiders map page in its own app window (Edge or Chrome),
-rem  or in the default browser if neither is found.
+rem  Opens one ARC Raiders map page in its own app window. The browser is picked by
+rem  open-map.ps1 (Chrome if already running, else your default browser, else Edge).
+rem  If PowerShell is blocked, the fallback below uses Edge, then Chrome.
 rem  Usage:  open-map.bat <page>      e.g.  open-map.bat open-dam.html
 rem  To force a specific browser, put its full path in browser.txt (this folder).
 rem ---------------------------------------------------------------------------
@@ -11,6 +12,9 @@ if "%PAGE%"=="" set "PAGE=index.html"
 for %%I in ("%~dp0..") do set "APPDIR=%%~fI"
 set "FILE=%APPDIR%\%PAGE%"
 if not exist "%FILE%" goto :missing
+
+powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%~dp0open-map.ps1" "%PAGE%" >nul 2>&1
+if not errorlevel 1 exit /b 0
 
 rem Turn the file path into a proper file:/// address (handles spaces and accents)
 set "URL="

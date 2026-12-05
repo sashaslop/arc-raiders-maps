@@ -79,6 +79,18 @@ Restoring never deletes or overwrites your current routes - it only adds back
 the ones that are missing. Backup files also work in the Windows version.
 
 
+UPDATING TO A NEW VERSION
+-------------------------
+When a new version is out, the menu and the map sidebar show an "Update
+available" banner (checked on GitHub at most every 6 hours, needs internet).
+1. Click "Download" - the new zip lands in your Downloads folder.
+2. Quit the map apps, unzip, and replace your old "ARC Raiders Maps" folder
+   with the new one (same place, e.g. Documents).
+3. First launch: right-click -> Open again (or the xattr command above).
+Your routes, settings and backups are stored outside the app folder, so they
+stay. "Later" hides the banner until the next version.
+
+
 GET NEW MARKERS FROM METAFORGE
 ------------------------------
 In Terminal:

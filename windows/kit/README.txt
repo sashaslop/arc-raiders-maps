@@ -1,4 +1,4 @@
-﻿=====================================================================
+=====================================================================
   ARC RAIDERS MAPS for Windows - offline interactive maps
 =====================================================================
 
@@ -42,6 +42,15 @@ Chrome, and an internet connection (the map library and font load online).
 
  The .bat launchers and the shortcuts do the same thing - use whichever
  you like. The shortcuts look nicer (they have icons and can be pinned).
+
+ WHICH BROWSER OPENS THE MAPS? (picked automatically, every time)
+ Maps always open as their own app window - no tabs, no address bar.
+   1. If Google Chrome is already running, the map uses Chrome
+      (so a second browser doesn't start - the lightest option).
+   2. Otherwise your default browser is used, if it's Chrome, Edge or Brave.
+   3. Otherwise Microsoft Edge (built into Windows).
+ Want a specific browser always? See "The map opens in a normal browser tab"
+ in TROUBLESHOOTING (browser.txt).
 
 
 ---------------------------------------------------------------------
@@ -108,7 +117,21 @@ Chrome, and an internet connection (the map library and font load online).
 
 
 ---------------------------------------------------------------------
- 6. GETTING NEW MARKERS FROM METAFORGE
+ 6. UPDATING TO A NEW VERSION
+---------------------------------------------------------------------
+ When a new version is out, the menu and the map sidebar show an "Update
+ available" banner (checked on GitHub at most every 6 hours, needs internet).
+ 1. Click "Download" - the browser downloads the new Windows zip.
+ 2. Close the map windows. Right-click the zip > Properties > Unblock > OK.
+ 3. Extract it and replace your old "ARC Raiders Maps" folder with the new one
+    (same place, e.g. Documents).
+ 4. Run "Create desktop shortcuts.bat" again.
+ Your routes stay: they live in your browser, not in the folder (use the same
+ browser as before). "Later" hides the banner until the next version.
+
+
+---------------------------------------------------------------------
+ 7. GETTING NEW MARKERS FROM METAFORGE
 ---------------------------------------------------------------------
  One-time setup: install Python from https://www.python.org/downloads/
  and in the installer TICK "Add python.exe to PATH".
@@ -124,7 +147,7 @@ Chrome, and an internet connection (the map library and font load online).
 
 
 ---------------------------------------------------------------------
- 7. TROUBLESHOOTING
+ 8. TROUBLESHOOTING
 ---------------------------------------------------------------------
  "Windows protected your PC" (blue SmartScreen box) when running a .bat
    -> Click "More info" > "Run anyway". It appears because the files came
@@ -136,12 +159,12 @@ Chrome, and an internet connection (the map library and font load online).
       (right-click > Extract All...) and run it from the extracted folder.
    -> Make sure the "app" folder is still next to the launchers.
 
- The map opens in a normal browser tab (with tabs/address bar)
-   -> Edge or Chrome wasn't found in the usual place. Create a file named
-      browser.txt inside  app\windows\  containing the full path to your
-      browser, for example:
+ The map opens in a normal browser tab, or in the "wrong" browser
+   -> To always use one browser, create a file named browser.txt inside
+      app\windows\  containing the full path to that browser, for example:
+        C:\Program Files\Google\Chrome\Application\chrome.exe
         C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
-      Then run "Create desktop shortcuts.bat" again.
+      It's used from the next launch on (no need to recreate shortcuts).
 
  The window opens but the map is black / no markers / no sidebar
    -> Check your internet connection (the map library loads online), then

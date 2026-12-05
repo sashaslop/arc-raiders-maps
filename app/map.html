@@ -6,98 +6,42 @@
 <title>ARC Raiders Map</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="routes.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0e1013;--panel:#16191e;--row:#1d2127;--row-h:#252a32;--line:#2a2f37;--text:#e6e8eb;--muted:#8a919c;--accent:#ffa62b}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.35 Barlow,system-ui,sans-serif}
-#app{display:flex;height:100%;position:relative;overflow:hidden}
-#side{width:320px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:1000;transition:margin-left .22s ease}
-#app.collapsed #side{margin-left:-321px}
-#collapse{position:absolute;top:50%;left:320px;transform:translateY(-50%);z-index:1050;width:24px;height:72px;padding:0;border:1px solid #3a414c;border-left:none;border-radius:0 8px 8px 0;background:var(--panel);color:#c9ced6;font:700 18px Barlow;cursor:pointer;transition:left .22s ease,color .15s;box-shadow:2px 0 8px rgba(0,0,0,.35)}
-#collapse:hover{color:var(--accent)}
-#app.collapsed #collapse{left:0;height:104px;width:28px;background:var(--accent);color:#111;border-color:var(--accent)}
-#app.collapsed #collapse:hover{color:#000;filter:brightness(1.08)}
-#collapse .lbl2{display:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
-#app.collapsed #collapse .lbl2{display:block}
-#collapse{display:flex;flex-direction:column;align-items:center;justify-content:center}
-#side header{padding:12px 14px 10px;border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.back{color:var(--muted);text-decoration:none;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
-.back:hover{color:var(--text);background:var(--row-h)}
-#side h1{margin:0;font-size:18px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#floors{display:flex;gap:4px;margin-bottom:8px}
-#floors button{flex:1;padding:7px 4px;border:1px solid var(--line);background:var(--row);color:var(--muted);border-radius:6px;font:600 13px Barlow;cursor:pointer}
-#floors button.on{background:var(--accent);border-color:var(--accent);color:#111}
-#search{width:100%;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
-#search:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.bar{display:flex;gap:6px;margin-top:8px}
-.bar button{flex:1;padding:7px;border:1px solid var(--line);background:var(--row);color:var(--text);border-radius:6px;font:inherit;cursor:pointer}
-.bar button:hover{background:var(--row-h)}
-#list{overflow-y:auto;flex:1;padding:6px 10px 20px}
-.sec{margin-top:10px}
-.sec-h{display:flex;align-items:center;gap:8px;padding:6px 4px;cursor:pointer;user-select:none}
-.sec-h .t{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.6px;flex:1}
-.sec-h .chev{color:var(--muted);transition:transform .15s;font-size:11px}
-.sec.closed .chev{transform:rotate(-90deg)}
-.sec.closed .rows{display:none}
-.sec-h .mini{font-size:11px;color:var(--muted);padding:2px 6px;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer;font-family:inherit}
-.sec-h .mini:hover{color:var(--text)}
-.rows{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.row{display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:5px;background:var(--row);cursor:pointer;user-select:none;min-width:0}
-.row:hover{background:var(--row-h)}
-.row.off{opacity:.38}
-.row img,.row canvas{width:20px;height:20px;flex:none}
-.row .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
-.row .c{font-size:11px;color:var(--muted)}
-.row .sw{width:16px;height:16px;border-radius:3px;flex:none}
-#map{flex:1;background:#000}
-.leaflet-container{background:#000;font-family:Barlow,sans-serif}
-.lbl{pointer-events:none;white-space:nowrap;color:#fff;text-shadow:0 0 3px #000,0 0 6px #000,0 0 10px #000;transform:translate(-50%,-50%);letter-spacing:-.3px}
-.lbl.region{font-weight:600;letter-spacing:1.5px;opacity:.9}
-.lbl.lootZone{background:rgba(0,0,0,.55);padding:2px 7px;border-radius:4px;text-shadow:none}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--text);border:1px solid var(--line)}
-.leaflet-popup-content{margin:10px 12px;font-size:13px}
-.pp b{font-size:14px}.pp .k{color:var(--muted);font-size:12px}.pp .d{margin-top:4px}
-.pp .lock{color:var(--accent);font-size:12px;margin-top:4px}
-#toggle{display:none;position:absolute;top:10px;left:10px;z-index:1100;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit}
-.leaflet-bar a{background:var(--panel);color:var(--text);border-color:var(--line)}
-.leaflet-bar a:hover{background:var(--row-h)}
-#count{font-size:12px;color:var(--muted);margin-top:8px}
-#err{padding:40px;font-size:16px}
-@media (max-width:760px){
-  #side{position:absolute;inset:0 auto 0 0;width:min(320px,88vw);transform:translateX(-100%);transition:transform .2s}
-  #app.open #side{transform:none}
-  #toggle{display:block}
-  #collapse{display:none}
-  #app.collapsed #side{margin-left:0}
-  #app.open #toggle{left:calc(min(320px,88vw) + 10px)}
-}
-</style>
 </head>
 <body>
 <div id="app">
-  <aside id="side">
+  <div id="map"></div>
+  <aside id="side" class="glass">
     <header>
-      <div class="top"><a class="back" href="index.html">← All maps</a><h1 id="title">Map</h1></div>
-      <div id="floors" hidden></div>
-      <input id="search" type="search" placeholder="Filter categories…" autocomplete="off">
-      <div class="bar"><button id="all">Show all</button><button id="none">Hide all</button></div>
-      <div id="count"></div>
+      <a class="back" href="index.html"><span class="chev-l">‹</span> Maps</a>
+      <div class="titlebar"><h1 id="title">Map</h1>
+        <button id="collapse" class="icon-btn" title="Hide sidebar (F)" aria-label="Hide sidebar">
+          <svg viewBox="0 0 20 20" width="18" height="18"><rect x="2.5" y="3.5" width="15" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="8" y1="4" x2="8" y2="16" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button></div>
+      <div id="floors" class="segmented" hidden></div>
+      <label class="search"><svg viewBox="0 0 20 20" width="15" height="15"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="12.6" y1="12.6" x2="17" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Search layers" autocomplete="off"></label>
+      <div class="bar"><span id="count"></span><button id="all" class="link">Show all</button><button id="none" class="link">Hide all</button></div>
     </header>
     <div id="list"></div>
+    <div class="soon">
+      <div class="soon-ic">✦</div>
+      <div><b>Trials tips &amp; routes</b><small>Weekly trial guides and best routes</small></div>
+      <span class="soon-tag">Coming soon</span>
+    </div>
   </aside>
-  <button id="collapse" title="Hide sidebar (F)" aria-label="Hide sidebar"><span class="ch">‹</span><span class="lbl2">Filters</span></button>
-  <button id="toggle">☰ Filters</button>
-  <div id="map"></div>
+  <button id="reopen" class="glass pill" title="Show sidebar (F)">
+    <svg viewBox="0 0 20 20" width="16" height="16"><rect x="2.5" y="3.5" width="15" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="8" y1="4" x2="8" y2="16" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span id="reopen-title">Layers</span></button>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="data/shared.js"></script>
 <script src="store.js"></script>
+<script src="update.js"></script>
 <script src="routes.js"></script>
 <script>
+if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.store) document.documentElement.classList.add('native-mac');
 const PARAMS = new URLSearchParams(location.search);
 const ID = PARAMS.get('m') || 'riven-tides';
 // single-map mode (used by the per-map Mac apps): no "All maps" link, map's own tab icon
@@ -109,13 +53,14 @@ if (SOLO) {
 const s = document.createElement('script');
 s.src = `data/${encodeURIComponent(ID)}.js`;
 s.onload = () => start(window.MAP_DATA);
-s.onerror = () => { document.body.innerHTML = `<div id="err">Map “${ID}” not found. <a href="index.html" style="color:#ffa62b">Back to all maps</a></div>`; };
+s.onerror = () => { document.body.innerHTML = `<div id="err" class="glass">Map “${ID}” not found. <a href="index.html">Back to all maps</a></div>`; };
 document.head.append(s);
 Store.set('arc-maps-last', ID);
 
 function start(D) {
 document.title = SOLO ? D.name : `${D.name} · ARC Raiders Map`;
 document.getElementById('title').textContent = D.name;
+document.getElementById('reopen-title').textContent = D.name;
 const STORE = 'arc-map-' + D.id;
 let saved = {};
 saved = Store.get(STORE) || {};
@@ -130,7 +75,8 @@ let minLat = 1e9, maxLat = -1e9, minLng = 1e9, maxLng = -1e9;
 for (const m of D.markers) { if (m[2] < minLat) minLat = m[2]; if (m[2] > maxLat) maxLat = m[2]; if (m[3] < minLng) minLng = m[3]; if (m[3] > maxLng) maxLng = m[3]; }
 const DATA_BOUNDS = L.latLngBounds([minLat, minLng], [maxLat, maxLng]);
 const map = L.map('map', { crs: CRS, minZoom: Math.max(0, D.minZoom), maxZoom: D.maxZoom + 2, zoomSnap: 0.25, zoomDelta: 0.5,
-  maxBounds: DATA_BOUNDS.pad(0.6), attributionControl: false });
+  maxBounds: DATA_BOUNDS.pad(0.6), attributionControl: false, zoomControl: false });
+L.control.zoom({ position: 'bottomright' }).addTo(map);
 const tileLayers = D.layers.map((l, i) => L.tileLayer(`tiles/${D.id}/${i}/{z}/{x}/{y}.webp`, {
   tileSize: D.tileSize, minZoom: Math.max(0, D.minZoom), maxNativeZoom: l.maxNative, maxZoom: D.maxZoom + 2, noWrap: true }));
 map.setView(D.center, D.initialZoom);
@@ -191,7 +137,7 @@ function addRow(sec, id, label, layer, iconEl, all) {
   const row = document.createElement('div');
   row.className = 'row'; row.dataset.name = label.toLowerCase(); row.title = label;
   row.append(iconEl);
-  row.insertAdjacentHTML('beforeend', `<span class="n">${esc(label)}</span><span class="c"></span>`);
+  row.insertAdjacentHTML('beforeend', `<span class="n">${esc(label)}</span><span class="c"></span><span class="tick"></span>`);
   row.onclick = () => setOn(id, !!state.off[id]);
   sec.rows.append(row);
   groups[id] = { layer, row, sec, all, count: all ? all.length : layer.getLayers().length };
@@ -199,7 +145,7 @@ function addRow(sec, id, label, layer, iconEl, all) {
 }
 function makeSection(id, title) {
   const el = document.createElement('div'); el.className = 'sec';
-  el.innerHTML = `<div class="sec-h"><span class="chev">▼</span><span class="t">${esc(title)}</span>
+  el.innerHTML = `<div class="sec-h"><span class="chev"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">${esc(title)}</span>
     <button class="mini" data-a="1">All</button><button class="mini" data-a="0">None</button></div><div class="rows"></div>`;
   const sec = { id, el, rows: el.querySelector('.rows'), ids: [] };
   if (state.closed[id]) el.classList.add('closed');
@@ -220,7 +166,7 @@ function setOn(id, on, batch) {
 function after() {
   persist();
   let n = 0; for (const id in groups) if (!state.off[id] && id.startsWith('m:')) n += groups[id].count;
-  document.getElementById('count').textContent = `${n.toLocaleString()} markers shown`;
+  document.getElementById('count').textContent = `${n.toLocaleString()} markers`;
 }
 
 function setFloor(i) {
@@ -254,7 +200,7 @@ function build() {
       const layer = L.layerGroup(lc.labels.map(([lat, lng, text]) => L.marker([lat, lng], { interactive: false, keyboard: false,
         icon: L.divIcon({ className: '', html: `<div class="lbl ${esc(lc.key)}" style="font-size:${size}px">${esc(text)}</div>`, iconSize: [0, 0] }) })));
       const sw = document.createElement('span'); sw.className = 'sw';
-      sw.style.cssText = 'background:#fff;color:#000;font:700 11px Barlow;display:grid;place-items:center'; sw.textContent = 'Aa';
+      sw.classList.add('sw-text'); sw.textContent = 'Aa';
       addRow(sec, 'l:' + lc.key, lc.name, layer, sw);
       groups['l:' + lc.key].row.querySelector('.c').textContent = lc.labels.length;
     }
@@ -265,7 +211,7 @@ function build() {
       const layer = L.layerGroup(z.areas.map(([, poly]) => L.polygon(poly, { color: z.border, weight: 3,
         fillColor: z.fill, fillOpacity: Math.max(0.12, z.fillAlpha || 0.1), renderer: zoneRenderer, interactive: false })));
       const sw = document.createElement('span'); sw.className = 'sw';
-      sw.style.cssText = `background:${z.fill}55;border:2px solid ${z.border}`;
+      sw.style.cssText = `background:${z.fill}44;border:2px solid ${z.border}`;
       addRow(sec, 'z:' + z.key, z.name, layer, sw);
       groups['z:' + z.key].row.querySelector('.c').textContent = z.areas.length;
     }
@@ -297,7 +243,8 @@ function build() {
   }
   for (const id in groups) setOn(id, !state.off[id], true);
   setFloor(state.floor);
-  try { window.initRoutes && initRoutes({ map, D, listEl: document.getElementById('list') }); } catch (e) { console.error(e); }
+  let routesApi = null;
+  try { routesApi = window.initRoutes && initRoutes({ map, D, listEl: document.getElementById('list') }); } catch (e) { console.error(e); }
 }
 function safeBuild() {
   try { build(); } catch (e) { console.error(e); tileLayers[state.floor]?.addTo(map); }
@@ -315,26 +262,20 @@ document.getElementById('search').oninput = e => {
     if (q && any) s.el.classList.remove('closed');
   }
 };
-document.getElementById('toggle').onclick = () => document.getElementById('app').classList.toggle('open');
-
-// --- collapse / expand the sidebar (button on its edge, or press F)
-const appEl = document.getElementById('app'), colBtn = document.getElementById('collapse');
+// --- hide / show the floating sidebar (buttons, or press F)
+const appEl = document.getElementById('app');
 function setCollapsed(c) {
   appEl.classList.toggle('collapsed', c);
-  colBtn.querySelector('.ch').textContent = c ? '›' : '‹';
-  colBtn.title = c ? 'Show sidebar (F)' : 'Hide sidebar (F)';
-  colBtn.setAttribute('aria-label', colBtn.title);
   Store.set('arc-maps-side', c ? 1 : 0);
 }
-colBtn.onclick = () => setCollapsed(!appEl.classList.contains('collapsed'));
-document.getElementById('side').addEventListener('transitionend', e => { if (e.propertyName === 'margin-left') map.invalidateSize(); });
+document.getElementById('collapse').onclick = () => setCollapsed(true);
+document.getElementById('reopen').onclick = () => setCollapsed(false);
 addEventListener('keydown', e => {
-  if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) colBtn.click();
+  if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName))
+    setCollapsed(!appEl.classList.contains('collapsed'));
 });
-let startCollapsed = false;
-startCollapsed = Store.get('arc-maps-side') == 1;
-setCollapsed(startCollapsed);
-requestAnimationFrame(() => map.invalidateSize());
+setCollapsed(Store.get('arc-maps-side') == 1);
+showUpdateBanner(document.getElementById('side').querySelector('header'), true);
 
 const needed = new Set(D.cats.flatMap(c => c.subs.map(s => fileOf(s.icon.url))).filter(f => f && !SHARED.frames[f]));
 Promise.all([loadImg(atlas, 'icons/atlas.webp'),

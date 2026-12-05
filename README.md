@@ -32,6 +32,9 @@
 - **Works offline** once installed - map images are stored on your computer
 - **Runs in its own window** - a native Mac app for each map (plus a menu app), or Edge/Chrome app windows with icons on Windows
 - **Easy marker updates** from MetaForge (one command on Mac, one click on Windows)
+- **Update notifications** - the app tells you when a new version is out, with a one-click download for your system
+- **Clean, light "glass" design** with a floating sidebar you can hide (press **F**)
+- **Coming soon:** trials tips & routes for each week's ARC Raiders trials
 
 <p align="center">
   <img src="docs/screenshots/menu.jpg" alt="Map menu" width="440">
@@ -61,7 +64,7 @@ Intel Mac: run `xcode-select --install` once, then run `native/make_apps.sh` to 
 1. Download **[ARC-Raiders-Maps-windows.zip](https://github.com/sashaslop/arc-raiders-maps/releases/latest/download/ARC-Raiders-Maps-windows.zip)**.
 2. Right-click the zip → **Properties** → tick **Unblock** → OK. Then right-click → **Extract All…** (e.g. into *Documents*).
 3. Double-click **Create desktop shortcuts.bat** → shortcuts with map icons appear on the Desktop and in the Start menu.
-4. Click a shortcut - the map opens in its own Microsoft Edge (or Chrome) window.
+4. Click a shortcut - the map opens in its own app window (no tabs). It uses Chrome if it's already running, otherwise your default browser (Chrome, Edge or Brave).
 
 Full instructions and troubleshooting are in the `README.txt` inside each zip.
 
@@ -74,6 +77,11 @@ Full instructions and troubleshooting are in the `README.txt` inside each zip.
 | Draw a route | **+ New route** (or **R**) → click the map · drag points to move · click a point to remove · Enter to save |
 | Recover routes | **Backups & recently deleted** at the bottom of *My routes* |
 | Share routes | **Export routes** → send the file → **Import routes** (works between Mac and Windows) |
+
+## Updating the app
+
+When a new version is released, the menu and the map sidebar show an **Update available** banner with a **Download** button for your system.
+Unzip it and replace your old `ARC Raiders Maps` folder (on Windows, run *Create desktop shortcuts.bat* again). Routes and settings are kept.
 
 ## Updating the markers
 

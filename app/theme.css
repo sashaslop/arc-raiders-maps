@@ -1,0 +1,127 @@
+/* ARC Raiders Maps - light "glass" theme for the map viewer */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  --text:#1d1d1f; --muted:#6e6e73; --faint:#8e8e93;
+  --accent:#0a84ff; --accent-strong:#0071e3; --accent-soft:rgba(10,132,255,.12);
+  --glass:rgba(250,250,252,.72); --glass-strong:rgba(255,255,255,.86); --glass-border:rgba(255,255,255,.65);
+  --chip:rgba(255,255,255,.62); --chip-h:rgba(255,255,255,.92); --hair:rgba(60,60,67,.12); --fill:rgba(118,118,128,.12);
+  --shadow:0 18px 50px rgba(15,23,42,.22),0 2px 8px rgba(15,23,42,.08);
+  --blur:saturate(180%) blur(28px);
+  --danger:#ff3b30; --ok:#34c759; --warn:#ff9f0a;
+  --radius:22px;
+  /* names used by routes.css */
+  --bg:rgba(255,255,255,.9); --panel:var(--glass-strong); --row:var(--chip); --row-h:var(--chip-h); --line:var(--hair);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;color:var(--text);font:14px/1.35 var(--font);-webkit-font-smoothing:antialiased;background:#cfd6df}
+button{font-family:inherit}
+.glass{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+
+#app{position:fixed;inset:0;overflow:hidden}
+#map{position:absolute;inset:0;background:#2b3138}
+.leaflet-container{background:#2b3138;font-family:var(--font)}
+
+/* ---------- floating sidebar ---------- */
+#side{position:absolute;top:12px;left:12px;bottom:12px;width:340px;z-index:1000;border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+#app.collapsed #side{transform:translateX(calc(-100% - 24px));opacity:0;pointer-events:none}
+#side header{padding:14px 16px 10px}
+.back{display:inline-flex;align-items:center;gap:2px;color:var(--accent);text-decoration:none;font-size:14px;font-weight:500;margin:0 0 2px -2px}
+.back .chev-l{font-size:22px;line-height:14px;margin-top:-2px}
+.back:hover{opacity:.75}
+.titlebar{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+#side h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.4px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:none;width:32px;height:32px;border-radius:10px;border:none;background:var(--fill);color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:.15s}
+.icon-btn:hover{background:var(--accent-soft);color:var(--accent)}
+
+.segmented[hidden]{display:none}
+.segmented{display:flex;padding:2px;border-radius:10px;background:var(--fill);margin-bottom:10px}
+.segmented button{flex:1;padding:6px 4px;border:none;border-radius:8px;background:none;color:var(--text);font-size:13px;font-weight:500;cursor:pointer;transition:.15s}
+.segmented button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);font-weight:600}
+
+.search{display:flex;align-items:center;gap:7px;padding:0 10px;height:36px;border-radius:11px;background:var(--fill);color:var(--faint)}
+.search:focus-within{background:#fff;box-shadow:0 0 0 3px var(--accent-soft);color:var(--accent)}
+#search{flex:1;min-width:0;border:none;outline:none;background:none;font:inherit;font-size:14px;color:var(--text)}
+#search::placeholder{color:var(--faint)}
+.bar{display:flex;align-items:center;gap:12px;margin-top:10px;padding:0 2px}
+#count{flex:1;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+button.link{border:none;background:none;color:var(--accent);font-size:13px;font-weight:500;padding:0;cursor:pointer}
+button.link:hover{opacity:.7}
+
+#list{overflow-y:auto;flex:1;padding:2px 12px 14px;scrollbar-width:thin}
+#list::-webkit-scrollbar{width:8px}#list::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:8px}
+.sec{margin-top:12px}
+.sec-h{display:flex;align-items:center;gap:6px;padding:4px 4px 6px;cursor:pointer;user-select:none}
+.sec-h .t{flex:1;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.sec-h .chev{color:var(--faint);display:grid;place-items:center;transition:transform .2s}
+.sec.closed .chev{transform:rotate(-90deg)}
+.sec.closed .rows{display:none}
+.sec-h .mini{border:none;background:none;color:var(--accent);font-size:12px;font-weight:500;padding:2px 4px;border-radius:6px;cursor:pointer}
+.sec-h .mini:hover{background:var(--accent-soft)}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.row{position:relative;display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:12px;background:var(--chip);border:1px solid rgba(255,255,255,.7);
+  cursor:pointer;user-select:none;min-width:0;transition:background .15s,opacity .15s,transform .1s;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.row:hover{background:var(--chip-h)}
+.row:active{transform:scale(.98)}
+.row.off{opacity:.45;background:rgba(255,255,255,.28);box-shadow:none}
+.row.off img,.row.off canvas{filter:grayscale(1)}
+.row img,.row canvas{width:22px;height:22px;flex:none}
+.row .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:500}
+.row .c{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row .tick{display:none}
+.row .sw{width:18px;height:18px;border-radius:5px;flex:none}
+.row .sw-text{background:#fff;color:#1d1d1f;font:700 10px var(--font);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--hair)}
+
+/* Coming soon card */
+.soon{display:flex;align-items:center;gap:10px;margin:0 12px 12px;padding:10px 12px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(10,132,255,.14),rgba(175,82,222,.14));border:1px solid rgba(255,255,255,.7)}
+.soon-ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:15px;
+  background:linear-gradient(135deg,#0a84ff,#af52de);box-shadow:0 4px 12px rgba(10,132,255,.35)}
+.soon b{display:block;font-size:13px}
+.soon small{display:block;font-size:11.5px;color:var(--muted)}
+.soon > div:nth-child(2){flex:1;min-width:0}
+.soon-tag{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--accent);background:#fff;border-radius:20px;padding:3px 8px}
+
+/* reopen button when the sidebar is hidden */
+#reopen{position:absolute;top:12px;left:12px;z-index:1000;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 12px;border-radius:999px;
+  color:var(--text);font-size:14px;font-weight:600;cursor:pointer;opacity:0;transform:translateX(-12px);pointer-events:none;transition:.3s}
+#app.collapsed #reopen{opacity:1;transform:none;pointer-events:auto}
+#reopen svg{color:var(--accent)}
+
+/* ---------- map controls, labels, popups ---------- */
+.leaflet-bar{border:none!important;border-radius:14px!important;overflow:hidden;box-shadow:var(--shadow)!important;margin:0 16px 16px 0!important}
+.leaflet-bar a{width:38px!important;height:38px!important;line-height:38px!important;font-size:20px!important;background:var(--glass)!important;color:var(--text)!important;
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-bottom:1px solid var(--hair)!important}
+.leaflet-bar a:hover{background:var(--glass-strong)!important;color:var(--accent)!important}
+.lbl{display:inline-block;pointer-events:none;white-space:nowrap;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65),0 0 12px rgba(0,0,0,.45);transform:translate(-50%,-50%);font-weight:600;letter-spacing:-.2px}
+.lbl.region{font-weight:800;letter-spacing:2px;opacity:.95}
+.lbl.lootZone{background:rgba(255,255,255,.78);color:#1d1d1f;text-shadow:none;padding:3px 9px;border-radius:999px;font-weight:600;
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.leaflet-popup-content-wrapper{background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--text);border-radius:16px;box-shadow:var(--shadow)}
+.leaflet-popup-tip{background:var(--glass-strong)}
+.leaflet-popup-content{margin:12px 14px;font-size:13px}
+.leaflet-container a.leaflet-popup-close-button{color:var(--faint);top:6px;right:6px}
+.pp b{font-size:14.5px;font-weight:700}.pp .k{color:var(--muted);font-size:12px;margin-top:1px}.pp .d{margin-top:6px}
+.pp .lock{color:var(--warn);font-size:12px;font-weight:600;margin-top:6px}
+.leaflet-tooltip{background:var(--glass-strong);border:none;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.2);color:var(--text);font:600 12px var(--font)}
+
+#err{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);padding:22px 26px;border-radius:18px;font-size:15px}
+#err a{color:var(--accent)}
+
+/* inside the Mac apps the window title bar is transparent: leave room for the window buttons */
+html.native-mac #side header{padding-top:40px}
+html.native-mac #reopen{top:40px}
+
+@media (max-width:760px){
+  #side{top:8px;left:8px;right:8px;bottom:8px;width:auto}
+}
+
+/* update banner (update.js) */
+.upd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:10px 12px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(52,199,89,.16),rgba(10,132,255,.16));border:1px solid rgba(255,255,255,.75)}
+.upd-ic{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font:700 15px var(--font);background:linear-gradient(135deg,#34c759,#0a84ff)}
+.upd-tx{flex:1;min-width:0}.upd-tx b{display:block;font-size:13px}.upd-tx small{color:var(--muted);font-size:11.5px}
+.upd-btns{display:flex;gap:6px;flex-basis:100%;justify-content:flex-end}
+.upd-btns a,.upd-btns button{border:none;border-radius:999px;padding:5px 11px;font:600 12px var(--font);text-decoration:none;cursor:pointer;background:rgba(255,255,255,.75);color:var(--text)}
+.upd-btns a.pri{background:var(--accent);color:#fff}
+.upd-btns button{background:none;color:var(--muted)}

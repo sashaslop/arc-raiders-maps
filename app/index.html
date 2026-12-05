@@ -5,47 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARC Raiders Maps</title>
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0d10;--card:#15181d;--card-h:#1b1f25;--line:#262b33;--text:#e9ebee;--muted:#8a919c;--accent:#ffa62b}
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  --text:#1d1d1f;--muted:#6e6e73;--accent:#0a84ff;
+  --glass:rgba(255,255,255,.62);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.75);
+  --blur:saturate(180%) blur(30px);--shadow:0 20px 50px rgba(30,41,59,.16),0 2px 8px rgba(30,41,59,.06);
+}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.4 Barlow,system-ui,sans-serif}
-body{background:radial-gradient(1200px 600px at 20% -10%,#1a2733 0,transparent 60%),var(--bg)}
-main{max-width:1180px;margin:0 auto;padding:48px 24px 64px}
+html,body{margin:0;min-height:100%;color:var(--text);font:15px/1.4 var(--font);-webkit-font-smoothing:antialiased}
+body{background:
+  radial-gradient(900px 600px at 12% -5%,#bfe0ff 0,transparent 60%),
+  radial-gradient(800px 600px at 95% 10%,#e3d4ff 0,transparent 55%),
+  radial-gradient(900px 700px at 60% 110%,#ffe1cc 0,transparent 55%),
+  #eef2f7;background-attachment:fixed}
+main{max-width:1180px;margin:0 auto;padding:56px 28px 64px}
+html.native-mac main{padding-top:64px}
 header{display:flex;align-items:center;gap:18px;margin-bottom:34px}
-header img{width:64px;height:64px}
-h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.5px}
-.sub{color:var(--muted);margin-top:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,border-color .15s,background .15s;position:relative}
-a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--accent);background:var(--card-h);outline:none}
-.thumb{aspect-ratio:16/10;background:#000 center/cover no-repeat;position:relative}
-.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65))}
-.key{position:absolute;top:10px;left:10px;z-index:1;font:700 12px Barlow;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:2px 7px;color:#ddd}
-.last{position:absolute;top:10px;right:10px;z-index:1;font:700 11px Barlow;letter-spacing:.5px;text-transform:uppercase;background:var(--accent);color:#111;border-radius:6px;padding:3px 7px}
-.info{padding:12px 14px 14px}
-.name{font-size:19px;font-weight:700}
-.meta{display:flex;gap:10px;color:var(--muted);font-size:13px;margin-top:3px;flex-wrap:wrap}
-.meta span{display:inline-flex;align-items:center;gap:4px}
-footer{color:var(--muted);font-size:13px;margin-top:36px}
-@media (max-width:520px){main{padding:28px 16px 40px}h1{font-size:26px}header img{width:48px;height:48px}}
+header img{width:72px;height:72px;filter:drop-shadow(0 10px 20px rgba(30,41,59,.25))}
+h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-1px}
+.sub{color:var(--muted);margin-top:2px;font-size:16px}
+.sub kbd{font:600 12px var(--font);background:var(--glass-strong);border:1px solid var(--glass-border);border-radius:6px;padding:1px 6px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--glass-border);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);position:relative;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px) scale(1.01);box-shadow:0 28px 60px rgba(30,41,59,.22);outline:none}
+a.card:focus-visible{box-shadow:0 0 0 4px rgba(10,132,255,.35),var(--shadow)}
+.thumb{aspect-ratio:16/10;margin:8px 8px 0;border-radius:18px;background:#cdd5df center/cover no-repeat;position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%,rgba(0,0,0,.18))}
+.key{position:absolute;top:16px;left:16px;z-index:1;font:700 12px var(--font);background:rgba(255,255,255,.8);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border-radius:8px;padding:2px 8px;color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.last{position:absolute;top:16px;right:16px;z-index:1;font:700 11px var(--font);letter-spacing:.3px;text-transform:uppercase;background:var(--accent);color:#fff;
+  border-radius:999px;padding:3px 9px;box-shadow:0 4px 12px rgba(10,132,255,.4)}
+.info{padding:12px 16px 16px}
+.name{font-size:18px;font-weight:700;letter-spacing:-.3px}
+.meta{display:flex;gap:6px;color:var(--muted);font-size:13px;margin-top:6px;flex-wrap:wrap}
+.meta span{background:rgba(255,255,255,.7);border-radius:999px;padding:2px 9px}
+.soon{cursor:default;justify-content:center;min-height:100%;
+  background:linear-gradient(140deg,rgba(10,132,255,.16),rgba(175,82,222,.16)),var(--glass)}
+.soon .inner{padding:26px 22px;text-align:left}
+.soon .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:24px;
+  background:linear-gradient(135deg,#0a84ff,#af52de);box-shadow:0 10px 24px rgba(10,132,255,.35);margin-bottom:14px}
+.soon .tag{display:inline-block;font:700 11px var(--font);letter-spacing:.4px;text-transform:uppercase;color:var(--accent);background:#fff;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.soon h2{margin:0 0 6px;font-size:19px;letter-spacing:-.3px}
+.soon p{margin:0;color:var(--muted);font-size:14px}
+.upd{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:14px 16px;border-radius:20px;background:var(--glass-strong);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.upd-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 20px var(--font);background:linear-gradient(135deg,#34c759,#0a84ff)}
+.upd-tx{flex:1;min-width:0}.upd-tx b{display:block;font-size:16px}.upd-tx small{color:var(--muted);font-size:13px}
+.upd-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.upd-btns a,.upd-btns button{border:none;border-radius:999px;padding:7px 14px;font:600 13px var(--font);text-decoration:none;cursor:pointer;background:rgba(118,118,128,.12);color:var(--text)}
+.upd-btns a.pri{background:var(--accent);color:#fff}
+.upd-btns button{background:none;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;margin-top:40px;text-align:center}
+footer code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--glass-strong);padding:2px 6px;border-radius:6px}
+@media (max-width:560px){main{padding:30px 16px 40px}h1{font-size:30px}header img{width:54px;height:54px}}
 </style>
 </head>
 <body>
 <main>
   <header>
     <img src="icon.png" alt="">
-    <div><h1>ARC Raiders Maps</h1><div class="sub">Pick a map. Press its number key to jump straight in.</div></div>
+    <div><h1>ARC Raiders Maps</h1><div class="sub">Choose a map, or press <kbd>1</kbd>–<kbd>7</kbd> to jump straight in.</div></div>
   </header>
+  <div id="updates"></div>
   <div class="grid" id="grid"></div>
-  <footer>Map data from MetaForge. Run <code>python3 build.py</code> in the app folder to refresh markers.</footer>
+  <footer>Version <span id="ver"></span> · Map data from the MetaForge community. Run <code>python3 build.py</code> in the app folder to refresh markers.</footer>
 </main>
 <script src="data/shared.js"></script>
 <script src="store.js"></script>
+<script src="update.js"></script>
 <script>
-let last = null;
-last = Store.get('arc-maps-last');
+if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.store) document.documentElement.classList.add('native-mac');
+const last = Store.get('arc-maps-last');
 const esc = v => String(v).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const grid = document.getElementById('grid');
 SHARED.maps.forEach((m, i) => {
@@ -54,9 +87,16 @@ SHARED.maps.forEach((m, i) => {
   a.innerHTML = `<div class="thumb" style="background-image:url('thumbs/${esc(m.id)}.webp')"></div>
     <span class="key">${i + 1}</span>${m.id === last ? '<span class="last">Last opened</span>' : ''}
     <div class="info"><div class="name">${esc(m.name)}</div>
-    <div class="meta"><span>📍 ${m.markers.toLocaleString()} markers</span>${m.floors > 1 ? `<span>🏢 ${m.floors} floors</span>` : ''}</div></div>`;
+    <div class="meta"><span>${m.markers.toLocaleString()} markers</span>${m.floors > 1 ? `<span>${m.floors} floors</span>` : ''}</div></div>`;
   grid.append(a);
 });
+const soon = document.createElement('div');
+soon.className = 'card soon';
+soon.innerHTML = `<div class="inner"><div class="ic">✦</div><span class="tag">Coming soon</span>
+  <h2>Trials tips &amp; routes</h2><p>Guides and the best routes for each week's trials, right on the map.</p></div>`;
+grid.append(soon);
+document.getElementById('ver').textContent = APP_VERSION;
+showUpdateBanner(document.getElementById('updates'));
 addEventListener('keydown', e => {
   const n = parseInt(e.key, 10);
   if (n >= 1 && n <= SHARED.maps.length && !e.metaKey && !e.ctrlKey) grid.children[n - 1].click();

@@ -5,6 +5,15 @@ import Cocoa
 import WebKit
 import UniformTypeIdentifiers
 
+/// Invisible strip along the top of the window: drag it to move the window, double-click to zoom
+/// (the title bar is transparent and the page runs underneath it).
+final class DragStrip: NSView {
+    override func mouseDown(with e: NSEvent) {
+        if e.clickCount == 2 { window?.performZoom(nil) } else { window?.performDrag(with: e) }
+    }
+    override func acceptsFirstMouse(for e: NSEvent?) -> Bool { true }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
                          WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
     var window: NSWindow!
@@ -121,11 +130,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         injectStore()
 
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1440, height: 900),
-                          styleMask: [.titled, .closable, .miniaturizable, .resizable],
+                          styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                           backing: .buffered, defer: false)
         window.title = appName
-        window.backgroundColor = NSColor(red: 0.055, green: 0.063, blue: 0.075, alpha: 1)
-        window.contentView = web
+        window.titlebarAppearsTransparent = true
+        window.titleVisibility = .hidden
+        window.backgroundColor = NSColor(red: 0.86, green: 0.89, blue: 0.93, alpha: 1)
+        let root = NSView()
+        window.contentView = root
+        web.translatesAutoresizingMaskIntoConstraints = false
+        root.addSubview(web)
+        let strip = DragStrip()
+        strip.translatesAutoresizingMaskIntoConstraints = false
+        root.addSubview(strip)
+        NSLayoutConstraint.activate([
+            web.leadingAnchor.constraint(equalTo: root.leadingAnchor), web.trailingAnchor.constraint(equalTo: root.trailingAnchor),
+            web.topAnchor.constraint(equalTo: root.topAnchor), web.bottomAnchor.constraint(equalTo: root.bottomAnchor),
+            strip.leadingAnchor.constraint(equalTo: root.leadingAnchor, constant: 80),   // keep the window buttons clickable
+            strip.trailingAnchor.constraint(equalTo: root.trailingAnchor),
+            strip.topAnchor.constraint(equalTo: root.topAnchor), strip.heightAnchor.constraint(equalToConstant: 28),
+        ])
         window.minSize = NSSize(width: 640, height: 420)
         window.delegate = self
         window.center()
